@@ -1,0 +1,50 @@
+
+version: 2
+
+models:
+  - name: my_first_dbt_model
+    description: "A starter dbt model"
+    columns:
+      - name: id
+        description: "The primary key for this table"
+        data_tests:
+          - unique
+          - not_null
+
+  - name: my_second_dbt_model
+    description: "A starter dbt model"
+    config:
+      access: public
+      contract:
+        enforced: true
+    columns:
+      - name: id
+        description: "The primary key for this table"
+        data_type: int
+        data_tests:
+          - unique
+          - not_null
+      - name: ordered_at_date
+        description: "Some column"
+        data_type: string
+        data_tests:
+          - unique
+          - not_null
+      - name: location_id
+        description: "Some other column"
+        data_type: string
+        data_tests:
+          - unique
+          - not_null
+    latest_version: 1
+    versions:
+        - v: 1
+          deprecation_date: "2026-02-19"
+          columns:
+            - include: all
+        - v: 2
+          config:
+            alias: my_second_dbt_model
+          columns:
+            - include: all
+              exclude: [ location_id ]
